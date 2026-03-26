@@ -1,0 +1,92 @@
+label + .radio-wrapper {
+    margin-top: 0.75rem;
+}
+
+.radio-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+}
+
+.radio-inner {
+    background-color: var(--surface-primary, #FFFFFF);
+    border: 1px solid var(--stroke-default, #E2E8F0);
+    border-radius: 0.5rem;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.5rem;
+    padding: 1.5rem;
+    min-height: 10rem;
+
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+/* INPUT invisível cobrindo todo o card */
+.radio-inner input[type="radio"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    z-index: 3;
+    cursor: pointer;
+}
+
+/* 🔥 BOLINHA AJUSTADA (Igual à aula/Figma) */
+.radio-image {
+    background-image: url('../../assets/icons/radio-default.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    /* Tamanho das fotos da aula */
+    width: 1.5rem; 
+    height: 1.5rem;
+
+    position: absolute;
+    top: .5rem;    /* Posicionamento da aula */
+    left: .5rem;   /* Posicionamento da aula */
+
+    z-index: 2;
+}
+
+/* hover - Muda a bolinha no passar do mouse */
+.radio-inner:hover {
+    background-color: var(--surface-secondary, #FBFAFA);
+    border-color: var(--stroke-highlight, #E1624F);
+}
+
+/* Aplica o ícone de hover na bolinha */
+.radio-inner:hover .radio-image {
+    background-image: url('../../assets/icons/radio-hover.svg');
+}
+
+/* selecionado - Card Inteiro */
+.radio-inner:has(input:checked) {
+    border: 2px solid var(--stroke-highlight, #E1624F);
+    background-color: #FBFAFA;
+}
+
+/* 🔥 BOLINHA SELECIONADA (Check Laranja) */
+.radio-inner:has(input:checked) .radio-image {
+    background-image: url('../../assets/icons/radio-checked.svg');
+}
+
+.radio-inner img {
+    width: 3rem;
+    height: 3rem;
+    object-fit: contain;
+}
+
+.radio-inner img.icon-volleyball {
+    transform: scale(1.4);
+}
+
+.radio-inner span {
+    font: 500 1rem "Poppins", sans-serif;
+    color: var(--text-primary, #1E293B);
+}
